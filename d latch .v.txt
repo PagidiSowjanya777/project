@@ -1,0 +1,67 @@
+// Code your design here
+module d_latch (
+    input d,
+    input en,
+    input rstn,
+    output reg q
+);
+
+always @ (d or en or rstn) begin
+    if (!rstn)
+        q <= 1'b0;
+    else if (en)
+        q <= d;
+end
+
+endmodule
+// Code your testbench here
+// or browse Examples
+`timescale 1ns/1ps
+
+module tb_d_latch;
+
+reg d;
+reg en;
+reg rstn;
+wire q;
+
+d_latch uut (
+    .d(d),
+    .en(en),
+    .rstn(rstn),
+    .q(q)
+);
+
+initial begin
+    d = 0;
+    en = 0;
+    rstn = 0;
+
+    #10 rstn = 1;
+
+    #10 en = 1; d = 1;
+    #10 d = 0;
+    #10 d = 1;
+
+    #10 en = 0;
+    #10 d = 0;
+
+    #10 en = 1; d = 0;
+    #10 en = 1; d = 1;
+
+    #20 $finish;
+end
+
+initial begin
+    $dumpfile("dump.vcd");
+  $dumpvars(0, tb_d_latch);
+    $monitor("time=%0t d=%b en=%b rstn=%b q=%b", $time, d, en, rstn, q);
+end
+
+endmodule
+
+
+
+
+
+
